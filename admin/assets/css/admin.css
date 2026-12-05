@@ -1,0 +1,2 @@
+/* Admin preview-specific polish; shared tokens are defined in assets/css/main.css. */
+.admin-shell .notice-box{margin-bottom:20px}.admin-side>a span{color:#ab8958}.admin-side>a.active span{color:#d8c398}.admin-card .button{margin-top:8px}.admin-stats article{background:#f8f7f1}.admin-card strong{color:var(--forest)}
