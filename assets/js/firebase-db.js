@@ -20,7 +20,20 @@ if (!configured) {
 		const storage = st.getStorage(app);
 		const onAdminPage = window.location.pathname.includes("/admin/");
 
-		const toProduct = (docSnap) => ({ ...docSnap.data() });
+		const samplesByCategory = {};
+		(window.AdGemsProducts || []).forEach((p) => { if (p && p.category && !samplesByCategory[p.category]) samplesByCategory[p.category] = p; });
+		const toProduct = (docSnap) => {
+			const p = { ...docSnap.data() };
+			/* Normalize values the admin form can leave blank or non-numeric. */
+			if (!Number.isFinite(p.weightCt)) p.weightCt = null;
+			if (!Number.isFinite(p.priceUSD)) p.priceUSD = null;
+			if (!p.status) p.status = p.priceUSD ? "available" : "por";
+			if (!Array.isArray(p.images) || !p.images.length) {
+				const sample = samplesByCategory[p.category] || (window.AdGemsProducts || [])[0];
+				p.images = sample ? sample.images : [];
+			}
+			return p;
+		};
 
 		async function fetchProducts() {
 			const snap = await fs.getDocs(fs.collection(db, "products"));
