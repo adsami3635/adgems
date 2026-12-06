@@ -42,6 +42,27 @@ if (!configured) {
 			return items;
 		}
 
+		/* Product photos are stored inside the product document as a compressed
+		   data URL — Firebase Storage needs the paid Blaze plan, this does not. */
+		function fileToDataUrl(file) {
+			return new Promise((resolve, reject) => {
+				const url = URL.createObjectURL(file);
+				const img = new Image();
+				img.onload = () => {
+					const max = 1000;
+					const scale = Math.min(1, max / Math.max(img.width, img.height));
+					const canvas = document.createElement("canvas");
+					canvas.width = Math.round(img.width * scale);
+					canvas.height = Math.round(img.height * scale);
+					canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+					URL.revokeObjectURL(url);
+					resolve(canvas.toDataURL("image/jpeg", 0.82));
+				};
+				img.onerror = reject;
+				img.src = url;
+			});
+		}
+
 		window.AdGemsDB = {
 			configured: true,
 			async saveInquiry(data) {
@@ -55,13 +76,8 @@ if (!configured) {
 			},
 			async addProduct(product, imageFile) {
 				if (imageFile) {
-					/* Photo upload needs Firebase Storage (Blaze plan). If it is not
-					   available, save the product anyway instead of failing. */
-					try {
-						const ref = st.ref(storage, `products/${product.sku}/${imageFile.name}`);
-						await st.uploadBytes(ref, imageFile);
-						product.images = [await st.getDownloadURL(ref)];
-					} catch (err) { console.warn("Photo upload unavailable; saving product without the uploaded photo.", err); }
+					try { product.images = [await fileToDataUrl(imageFile)]; }
+					catch (err) { console.warn("Photo processing failed; saving product without the photo.", err); }
 				}
 				await fs.setDoc(fs.doc(db, "products", product.sku), product);
 			},

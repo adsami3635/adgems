@@ -227,7 +227,7 @@
 <div class="form-row">${formField('Locality / origin', 'locality', 'text', false)}${formField('Clarity', 'clarity', 'text', false)}</div>
 <div class="form-row">${formField('Dimensions (mm)', 'dimensionMm', 'text', false)}${formField('Treatment', 'treatment', 'text', false)}</div>
 ${formField('Description', 'description', 'textarea', false)}
-<label class="form-field"><span>Photo (uploads to storage)</span><input type="file" name="photo" accept="image/*"></label>
+<label class="form-field"><span>Photo</span><input type="file" name="photo" accept="image/*"></label>
 ${formField('…or photo URL', 'photoUrl', 'text', false)}
 <button class="button button-dark" type="submit">Save product</button>
 <div class="form-feedback" aria-live="polite"></div></form></div>`;
