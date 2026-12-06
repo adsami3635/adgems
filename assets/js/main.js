@@ -2,7 +2,7 @@
 (function () {
 	'use strict';
 
-	const products = window.AdGemsProducts || [];
+	let products = window.AdGemsProducts || [];
 	const phone = '923401073635';
 	const url = new URL(window.location.href);
 	const pathname = decodeURIComponent(url.pathname);
@@ -141,7 +141,7 @@
 
 	function inquiryForm(kind = 'contact') {
 		const custom = kind === 'custom';
-		return `<form class="inquiry-form" data-inquiry-form="${kind}">${formField('Your name', 'name')}${formField('Email address', 'email', 'email')}${formField('WhatsApp / phone', 'phone', 'tel', false)}${custom ? `<div class="form-row">${formField('Gemstone or color', 'stone', 'text', true, 'e.g. teal tourmaline')}${formField('Budget (USD)', 'budget', 'text', false, 'A range is helpful')}</div>` : ''}${formField(custom ? 'Tell us about your idea' : 'How can we help?', 'message', 'textarea', true, custom ? 'Share your design, stone, timeline or inspiration…' : 'Your question or gemstone of interest…')}<button class="button button-dark" type="submit">${custom ? 'Share your brief on WhatsApp ↗' : 'Continue on WhatsApp ↗'}</button><p class="form-note">Your message opens WhatsApp for you to review and send. This demo site does not store form submissions.</p><div class="form-feedback" aria-live="polite"></div></form>`;
+		return `<form class="inquiry-form" data-inquiry-form="${kind}">${formField('Your name', 'name')}${formField('Email address', 'email', 'email')}${formField('WhatsApp / phone', 'phone', 'tel', false)}${custom ? `<div class="form-row">${formField('Gemstone or color', 'stone', 'text', true, 'e.g. teal tourmaline')}${formField('Budget (USD)', 'budget', 'text', false, 'A range is helpful')}</div>` : ''}${formField(custom ? 'Tell us about your idea' : 'How can we help?', 'message', 'textarea', true, custom ? 'Share your design, stone, timeline or inspiration…' : 'Your question or gemstone of interest…')}<button class="button button-dark" type="submit">${custom ? 'Share your brief on WhatsApp ↗' : 'Continue on WhatsApp ↗'}</button><p class="form-note">Your message opens WhatsApp for you to review and send. A copy is also saved for the AdGems team.</p><div class="form-feedback" aria-live="polite"></div></form>`;
 	}
 
 	function contentPage(title, kicker, copy, body) {
@@ -205,7 +205,7 @@
 
 	function checkout() {
 		const lines = (cart?.all() || []).map((entry) => `${productBySku(entry.sku).name} (${entry.sku}) × ${entry.quantity}`);
-		return `<section class="page-hero page-hero-plain"><div class="breadcrumbs"><a href="${href('index.html')}">Home</a><span>/</span><a href="${href('cart.html')}">Inquiry bag</a><span>/</span><span>Send inquiry</span></div><span class="eyebrow">NO PAYMENT REQUIRED</span><h1>Let's confirm the details.</h1><p>This is an inquiry—not an online payment or confirmed order.</p></section><section class="section checkout-layout"><div class="form-card"><form class="inquiry-form" data-checkout-form>${formField('Your name','name')}${formField('Email address','email','email')}${formField('WhatsApp / phone','phone','tel',false)}${formField('Delivery country','country','text',true,'So we can discuss shipping')}${formField('Anything else we should know?','message','textarea',false,'Questions, preferred contact time…')}<button class="button button-dark" type="submit">Continue on WhatsApp ↗</button><p class="form-note">Your details are placed into a WhatsApp message for you to review. Nothing is submitted to this website.</p><div class="form-feedback" aria-live="polite"></div></form></div><aside class="checkout-aside"><span class="eyebrow">YOUR SELECTION</span>${lines.length ? `<ul>${lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>` : '<p>Your inquiry bag is empty. Add a stone before continuing.</p>'}<p class="notice-box">Prices, stone details, shipping and payment are confirmed personally. No payment is collected here.</p></aside></section>`;
+		return `<section class="page-hero page-hero-plain"><div class="breadcrumbs"><a href="${href('index.html')}">Home</a><span>/</span><a href="${href('cart.html')}">Inquiry bag</a><span>/</span><span>Send inquiry</span></div><span class="eyebrow">NO PAYMENT REQUIRED</span><h1>Let's confirm the details.</h1><p>This is an inquiry—not an online payment or confirmed order.</p></section><section class="section checkout-layout"><div class="form-card"><form class="inquiry-form" data-checkout-form>${formField('Your name','name')}${formField('Email address','email','email')}${formField('WhatsApp / phone','phone','tel',false)}${formField('Delivery country','country','text',true,'So we can discuss shipping')}${formField('Anything else we should know?','message','textarea',false,'Questions, preferred contact time…')}<button class="button button-dark" type="submit">Continue on WhatsApp ↗</button><p class="form-note">Your details are placed into a WhatsApp message for you to review, and a copy is saved for the AdGems team.</p><div class="form-feedback" aria-live="polite"></div></form></div><aside class="checkout-aside"><span class="eyebrow">YOUR SELECTION</span>${lines.length ? `<ul>${lines.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>` : '<p>Your inquiry bag is empty. Add a stone before continuing.</p>'}<p class="notice-box">Prices, stone details, shipping and payment are confirmed personally. No payment is collected here.</p></aside></section>`;
 	}
 
 	function orderStatus() {
@@ -218,8 +218,19 @@
 		const titles = { index: 'Studio overview', 'products-list': 'Catalogue preview', 'add-product': 'Add a gemstone', orders: 'Orders', inquiries: 'Inquiries', settings: 'Store settings' };
 		let panel = '';
 		if (page === 'index') panel = `<div class="admin-stats"><article><span>Catalogue preview</span><b>${products.length}</b><small>Illustrative entries</small></article><article><span>Orders</span><b>—</b><small>No order system connected</small></article><article><span>Inquiries</span><b>—</b><small>Messages open in WhatsApp</small></article></div><div class="admin-card"><span class="eyebrow">NEXT STEPS</span><h2>Prepare AdGems for launch</h2><ol><li>Replace sample catalogue entries with verified inventory.</li><li>Upload your own gemstone photography and business policies.</li><li>Connect secure hosting, payments and a protected admin backend.</li></ol><a class="button button-dark" href="${href('admin/products-list.html')}">Review catalogue preview ↗</a></div>`;
-		else if (page === 'products-list') panel = `<div class="admin-card"><span class="eyebrow">LOCAL PREVIEW</span><h2>Catalogue entries</h2><p>These sample entries are defined in the site's JavaScript. This page does not save product edits.</p>${products.map((p) => `<div class="admin-row"><span>${esc(p.sku)}</span><b>${esc(p.name)}</b><span>${esc(titleCase(p.category))}</span><span>Price on request</span></div>`).join('')}</div>`;
-		else if (page === 'add-product') panel = `<div class="admin-card"><span class="eyebrow">CATALOGUE WORKFLOW</span><h2>Prepare a product listing</h2><p>To publish a gemstone, update the catalogue data in <strong>assets/js/products.js</strong> with verified details, your own image and current availability. This static demo does not persist edits.</p><a class="button button-dark" href="${href('admin/products-list.html')}">View catalogue entries</a></div>`;
+		else if (page === 'products-list') panel = `<div class="admin-card"><span class="eyebrow">LOCAL PREVIEW</span><h2>Catalogue entries</h2><p>These sample entries are defined in the site's JavaScript. This page does not save product edits.</p>${products.map((p) => `<div class="admin-row"><span>${esc(p.sku)}</span><b>${esc(p.name)}</b><span>${esc(titleCase(p.category))}</span><span>Price on request</span><button type="button" class="button button-outline button-small" data-delete-sku="${esc(p.sku)}">Delete</button></div>`).join('')}</div>`;
+		else if (page === 'add-product') panel = `<div class="admin-card"><span class="eyebrow">CATALOGUE · DATABASE</span><h2>Add a gemstone</h2><p>Saved products are stored in the database and appear on the website automatically. Leave Price blank for "Price on request".</p><form data-add-product-form class="inquiry-form">
+<div class="form-row">${formField('SKU (unique, e.g. AG-009)', 'sku')}${formField('Stone name', 'name')}</div>
+<div class="form-row">${formField('Category (tourmaline, sapphire, emerald…)', 'category')}${formField('Collection', 'collection', 'text', false, 'e.g. New arrivals')}</div>
+<div class="form-row">${formField('Price USD (blank = on request)', 'priceUSD', 'text', false)}${formField('Weight (ct)', 'weightCt', 'text', false)}</div>
+<div class="form-row">${formField('Shape / cut', 'shape', 'text', false)}${formField('Colour', 'color', 'text', false)}</div>
+<div class="form-row">${formField('Locality / origin', 'locality', 'text', false)}${formField('Clarity', 'clarity', 'text', false)}</div>
+<div class="form-row">${formField('Dimensions (mm)', 'dimensionMm', 'text', false)}${formField('Treatment', 'treatment', 'text', false)}</div>
+${formField('Description', 'description', 'textarea', false)}
+<label class="form-field"><span>Photo (uploads to storage)</span><input type="file" name="photo" accept="image/*"></label>
+${formField('…or photo URL', 'photoUrl', 'text', false)}
+<button class="button button-dark" type="submit">Save product</button>
+<div class="form-feedback" aria-live="polite"></div></form></div>`;
 		else if (page === 'settings') panel = `<div class="admin-card"><span class="eyebrow">STORE SETUP CHECKLIST</span><h2>Before you launch</h2><ul><li>Confirm business email, legal name and contact details.</li><li>Review shipping, return, privacy and payment policies.</li><li>Connect domain, secure hosting, analytics and a mailing service as needed.</li><li>Use a real authenticated admin and server-side database for customer or order data.</li></ul><p class="notice-box">The current admin pages are public static previews. Do not enter private customer information here.</p></div>`;
 		else panel = `<div class="admin-card"><span class="eyebrow">NOT CONNECTED</span><h2>${page === 'orders' ? 'No order database yet.' : 'No inquiry inbox yet.'}</h2><p>${page === 'orders' ? 'This front end does not process online payments or maintain orders.' : 'Customer messages are sent only when the customer chooses to open and send a WhatsApp inquiry.'}</p><a class="button button-outline" href="${href('admin/settings.html')}">See launch checklist</a></div>`;
 		return `<section class="admin-shell"><aside class="admin-side"><span class="eyebrow">ADGEMS STUDIO</span>${links.map(([label, target]) => `<a class="${file === target ? 'active' : ''}" href="${href(`admin/${target}`)}">${label}<span>↗</span></a>`).join('')}<p>Preview workspace<br>Local browser only</p></aside><div class="admin-main"><div class="admin-title"><div><span class="eyebrow">STUDIO · PREVIEW</span><h1>${titles[page] || 'Studio'}</h1></div><span class="admin-status">STATIC DEMO</span></div><div class="notice-box">This is a front-end preview, not a secure admin system. It has no login, database, payment gateway or customer records.</div>${panel}</div></section>`;
@@ -298,6 +309,7 @@
 			event.preventDefault();
 			const data = Object.fromEntries(new FormData(inquiry).entries());
 			const kind = inquiry.dataset.inquiryForm === 'custom' ? 'Custom order request' : 'Website inquiry';
+			window.AdGemsDB?.saveInquiry?.({ ...data, kind });
 			const details = Object.entries(data).filter(([, value]) => String(value).trim()).map(([key, value]) => `${titleCase(key)}: ${value}`).join('\n');
 			window.open(wa(`Hello AdGems — ${kind}\n${details}`), '_blank', 'noopener');
 			$('.form-feedback', inquiry).textContent = 'WhatsApp opened in a new tab. Review your message there and press Send.';
@@ -309,9 +321,52 @@
 			const data = Object.fromEntries(new FormData(orderForm).entries());
 			const selections = (cart?.all() || []).map((entry) => `${productBySku(entry.sku).name} (${entry.sku}) × ${entry.quantity}`).join('\n') || 'No stones selected yet';
 			const details = Object.entries(data).filter(([, value]) => String(value).trim()).map(([key, value]) => `${titleCase(key)}: ${value}`).join('\n');
+			window.AdGemsDB?.saveInquiry?.({ ...data, kind: 'Checkout inquiry', selection: selections });
 			window.open(wa(`Hello AdGems — please confirm this inquiry.\n\nSelection:\n${selections}\n\n${details}`), '_blank', 'noopener');
 			$('.form-feedback', orderForm).textContent = 'WhatsApp opened in a new tab. Review your message there and press Send. No payment was made.';
 		}
+	});
+
+	document.addEventListener('submit', (event) => {
+		const addForm = event.target.closest('[data-add-product-form]');
+		if (!addForm) return;
+		event.preventDefault();
+		const feedback = $('.form-feedback', addForm);
+		if (!window.AdGemsDB?.configured) { feedback.textContent = 'Database is not connected yet, so this form cannot save. The site owner must finish the Firebase setup first.'; return; }
+		const data = Object.fromEntries(new FormData(addForm).entries());
+		const product = {
+			sku: String(data.sku || '').trim(), name: String(data.name || '').trim(),
+			category: String(data.category || '').trim().toLowerCase().replace(/\s+/g, '-'),
+			collection: String(data.collection || '').trim() || 'New arrivals',
+			priceUSD: data.priceUSD ? Number(data.priceUSD) : null,
+			status: data.priceUSD ? 'available' : 'por',
+			weightCt: data.weightCt ? Number(data.weightCt) : null,
+			dimensionMm: String(data.dimensionMm || '').trim() || 'Details on request',
+			clarity: String(data.clarity || '').trim() || 'Details on request',
+			shape: String(data.shape || '').trim(), treatment: String(data.treatment || '').trim() || 'To be confirmed',
+			color: String(data.color || '').trim(), locality: String(data.locality || '').trim() || 'Details on request',
+			images: data.photoUrl ? [String(data.photoUrl).trim()] : [],
+			description: String(data.description || '').trim()
+		};
+		if (!product.sku || !product.name || !product.category) { feedback.textContent = 'SKU, name and category are required.'; return; }
+		const photo = addForm.querySelector('input[name="photo"]')?.files?.[0] || null;
+		feedback.textContent = 'Saving…';
+		window.AdGemsDB.addProduct(product, photo).then(() => {
+			feedback.textContent = `Saved ${product.sku}. It will appear on the website shortly.`;
+			addForm.reset();
+		}).catch(() => { feedback.textContent = 'Save failed. Make sure you are signed in as the admin.'; });
+	});
+
+	document.addEventListener('click', (event) => {
+		const del = event.target.closest('[data-delete-sku]');
+		if (!del) return;
+		if (!window.AdGemsDB?.configured) { toast('Database is not connected yet.'); return; }
+		if (!confirm(`Delete ${del.dataset.deleteSku} from the database?`)) return;
+		window.AdGemsDB.deleteProduct(del.dataset.deleteSku).then(() => {
+			products = products.filter((p) => p.sku !== del.dataset.deleteSku);
+			rerender();
+			toast('Product deleted.');
+		}).catch(() => toast('Delete failed. Make sure you are signed in as the admin.'));
 	});
 
 	document.addEventListener('change', (event) => {
@@ -321,6 +376,10 @@
 		const sorted = applyFilters(products, category, query, event.target.value);
 		const gridNode = $('[data-products-grid]');
 		if (gridNode) gridNode.innerHTML = grid(sorted);
+	});
+
+	window.addEventListener('adgems:products-ready', (event) => {
+		if (Array.isArray(event.detail) && event.detail.length) { products = event.detail; rerender(); }
 	});
 
 	window.addEventListener('adgems:cart', updateCounts);
