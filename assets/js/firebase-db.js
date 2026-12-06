@@ -42,9 +42,13 @@ if (!configured) {
 			},
 			async addProduct(product, imageFile) {
 				if (imageFile) {
-					const ref = st.ref(storage, `products/${product.sku}/${imageFile.name}`);
-					await st.uploadBytes(ref, imageFile);
-					product.images = [await st.getDownloadURL(ref)];
+					/* Photo upload needs Firebase Storage (Blaze plan). If it is not
+					   available, save the product anyway instead of failing. */
+					try {
+						const ref = st.ref(storage, `products/${product.sku}/${imageFile.name}`);
+						await st.uploadBytes(ref, imageFile);
+						product.images = [await st.getDownloadURL(ref)];
+					} catch (err) { console.warn("Photo upload unavailable; saving product without the uploaded photo.", err); }
 				}
 				await fs.setDoc(fs.doc(db, "products", product.sku), product);
 			},
