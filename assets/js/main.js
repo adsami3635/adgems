@@ -101,15 +101,83 @@
 	}
 
 	function home() {
-		return `<section class="hero"><div class="hero-copy"><span class="eyebrow eyebrow-light">THE ART OF THE NATURAL GEM</span><h1>Find the stone<br>that <em>speaks to you.</em></h1><p>Discover expressive color, natural character and gemstones chosen to be treasured for a lifetime.</p><div class="hero-actions"><a class="button button-light" href="${href('shop.html')}">Explore the collection <span>↗</span></a><a class="hero-link" href="${href('about.html')}">The AdGems story</a></div><div class="hero-note"><span>✧</span> Personal guidance, from first look to final choice</div></div><div class="hero-art"><div class="hero-image"></div><div class="hero-caption"><span>01 / THE COLLECTION</span><span>Color with a story</span></div><div class="hero-stamp">AD<br>GEMS</div></div><div class="hero-index">01 — 04</div></section>
-			<section class="trust-strip"><span>✦ Curated with care</span><span>✦ Details shared transparently</span><span>✦ Personal gemstone guidance</span><span>✦ Worldwide inquiries welcome</span></section>
-			<section class="section category-section">${sectionHead('BROWSE BY GEMSTONE', 'A world of color', 'From familiar favorites to intriguing finds, explore by stone type.','shop.html')}<div class="category-grid">${categories.slice(0, 6).map(([slug, name, tagline], i) => `<a class="category-tile tile-${i + 1}" href="${href(`categories/${slug}.html`)}"><span class="category-number">0${i + 1}</span><span class="category-title">${name}</span><span class="category-tagline">${tagline}</span><span class="tile-arrow">↗</span></a>`).join('')}</div><div class="category-more">${categories.slice(6).map(([slug, name]) => `<a href="${href(`categories/${slug}.html`)}">${name} <span>↗</span></a>`).join('')}</div></section>
-			<section class="section collection-section"><div class="section-topline"><span class="eyebrow">THE ADGEMS EDIT</span><span class="fine-print">Illustrative catalogue · confirm current availability</span></div>${sectionHead('', 'Considered, never ordinary', 'A preview of the colors and characters we love to find.')} ${grid(products.slice(0, 4))}<div class="center-action"><a class="button button-outline" href="${href('shop.html')}">Discover all gemstones <span>↗</span></a></div></section>
-			<section class="vault-band"><div class="vault-orb">✧</div><div><span class="eyebrow eyebrow-light">THE VAULT</span><h2>For the ones<br>you don't see every day.</h2><p>Rare colors, unusual cuts and remarkable natural pieces. Tell us what you collect—we'll help you find it.</p><a class="button button-light" href="${href('shop.html?collection=vault')}">Ask about rare finds ↗</a></div><div class="vault-side-note">PERSONAL SOURCING<br>BY REQUEST</div></section>
-			<section class="section story-section"><div class="story-visual"><div class="story-image"></div><div class="story-quote">“Every gemstone<br>has a <em>world</em><br>within it.”</div></div><div class="story-copy"><span class="eyebrow">A PERSONAL APPROACH</span><h2>More than a beautiful stone.</h2><p>Choosing a gemstone is personal. We make space for the questions that matter—color in daylight, treatment, origin, proportions and the feeling you get when it is yours.</p><p>Our role is to share what we know, show you the details and help you make a confident choice.</p><a class="text-link" href="${href('about.html')}">Get to know AdGems ↗</a></div></section>
-			<section class="birthstone-band"><div><span class="eyebrow">A LITTLE MEANING, A LOT OF COLOR</span><h2>Find your birthstone.</h2><p>Explore a month-by-month guide to the stones and stories traditionally associated with each birthday.</p><a class="button button-dark" href="${href('birthstones.html')}">Explore the guide ↗</a></div><div class="birthstone-orbit"><span>JAN</span><span>APR</span><span>JUL</span><span>OCT</span><b>✧</b></div></section>
-			<section class="section journal-section">${sectionHead('THE GEM JOURNAL','A little more to discover','Thoughtful notes for curious collectors.','blog.html')}<div class="journal-grid"><a href="${href('blog-post.html?article=choosing-a-gemstone')}" class="journal-card journal-photo-one"><span>GUIDE · 5 MIN READ</span><h3>How to choose a gemstone you'll love wearing</h3><b>Read the story ↗</b></a><a href="${href('blog-post.html?article=gemstone-care')}" class="journal-card journal-photo-two"><span>CARE · 4 MIN READ</span><h3>A gentle guide to caring for your gemstones</h3><b>Read the story ↗</b></a><a href="${href('blog-post.html?article=color-and-light')}" class="journal-card journal-photo-three"><span>LEARN · 6 MIN READ</span><h3>Color, light and the beauty of looking closer</h3><b>Read the story ↗</b></a></div></section>
-			<section class="closing-cta"><span class="eyebrow eyebrow-light">LET'S FIND YOUR STONE</span><h2>Have something<br>specific in mind?</h2><p>From one special gem to a custom commission, we're happy to help you explore.</p><a class="button button-light" href="${href('custom-order.html')}">Start a conversation ↗</a></section>`;
+		const slides = [
+			{ img: 'assets/img/hero-tourmaline.jpg', kicker: 'AD GEMZ · PESHAWAR, PAKISTAN', title: 'Natural gemstones,<br><em>chosen by hand.</em>', copy: 'Precious and semi-precious stones from Pakistan and Afghanistan — every piece photographed, weighed and shared honestly.', cta: 'Explore the collection', link: 'shop.html' },
+			{ img: 'assets/img/hero-champagne.jpg', kicker: 'NEW ARRIVALS', title: 'Fresh color,<br><em>just arrived.</em>', copy: 'Tourmaline, peridot, topaz and more — see the newest stones before they find a home.', cta: 'See new arrivals', link: 'shop.html' },
+			{ img: 'assets/img/hero-topaz.jpg', kicker: 'WORLDWIDE SHIPPING', title: 'From Peshawar<br><em>to your door.</em>', copy: 'We ship worldwide and confirm every detail personally on WhatsApp before you decide.', cta: 'Chat on WhatsApp', link: '', wa: 'Hello AD Gemz, I would like to know more about your gemstones.' },
+			{ img: 'assets/img/hero-afghan.jpg', kicker: 'THE VAULT', title: 'Rare pieces,<br><em>quietly kept.</em>', copy: 'Unusual colors and collector pieces. Tell us what you are looking for — we will help you find it.', cta: 'Ask about rare finds', link: 'shop.html?collection=vault' }
+		];
+		const cats = [
+			['tourmaline', 'Tourmaline', 'Vivid color, remarkable variety', 'assets/img/hero-tourmaline.jpg'],
+			['peridot', 'Peridot', 'Fresh, lively green', 'assets/img/cat-peridot.jpg'],
+			['topaz', 'Topaz', 'Bright, luminous stones', 'assets/img/hero-topaz.jpg'],
+			['minerals', 'Minerals', 'Natural treasures to explore', 'assets/img/cat-bluish.jpg']
+		];
+		const arrivals = products.slice(-8).reverse();
+		return `<section class="hero-slider" data-hero-slider aria-label="Featured gemstones">
+			${slides.map((s, i) => `<article class="hero-slide${i === 0 ? ' is-active' : ''}" data-slide>
+				<div class="hero-slide-bg" style="background-image:url('${href(s.img)}')"></div>
+				<div class="hero-slide-shade"></div>
+				<div class="hero-slide-copy">
+					<span class="eyebrow eyebrow-light reveal-item">${s.kicker}</span>
+					<h1 class="reveal-item">${s.title}</h1>
+					<p class="reveal-item">${s.copy}</p>
+					<div class="hero-actions reveal-item"><a class="button button-gold" href="${s.wa ? wa(s.wa) : href(s.link)}">${s.cta} <span>↗</span></a><a class="hero-link" href="${href('about.html')}">The AD Gemz story</a></div>
+				</div>
+			</article>`).join('')}
+			<button class="hero-arrow hero-prev" data-hero-prev aria-label="Previous slide">‹</button>
+			<button class="hero-arrow hero-next" data-hero-next aria-label="Next slide">›</button>
+			<div class="hero-dots">${slides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-active' : ''}" data-hero-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('')}</div>
+			<div class="hero-progress"><span data-hero-progress></span></div>
+		</section>
+		<section class="trust-strip"><span>✦ 100% natural stones</span><span>✦ Worldwide shipping</span><span>✦ Personal guidance on WhatsApp</span><span>✦ Peshawar, Pakistan</span></section>
+		<section class="section category-section reveal">${sectionHead('FEATURED CATEGORIES', 'A world of color', 'From familiar favorites to intriguing finds, explore by stone type.', 'shop.html')}
+			<div class="category-grid category-grid-photo">${cats.map(([slug, name, tagline, img], i) => `<a class="category-tile category-photo" href="${href(`categories/${slug}.html`)}" style="background-image:linear-gradient(0deg,#0d241cd9,transparent 65%),url('${href(img)}')"><span class="category-number">0${i + 1}</span><span class="category-title">${name}</span><span class="category-tagline">${tagline}</span><span class="tile-arrow">↗</span></a>`).join('')}</div>
+			<div class="category-more">${categories.filter(([slug]) => !cats.some((c) => c[0] === slug)).map(([slug, name]) => `<a href="${href(`categories/${slug}.html`)}">${name} <span>↗</span></a>`).join('')}</div>
+		</section>
+		<section class="section collection-section reveal"><div class="section-topline"><span class="eyebrow">NEW ARRIVALS</span><span class="fine-print">Latest stones added to the catalogue</span></div>${sectionHead('', 'Considered, never ordinary', 'The newest pieces in the collection — price confirmed personally for each stone.')} ${grid(arrivals)}<div class="center-action"><a class="button button-outline" href="${href('shop.html')}">Discover all gemstones <span>↗</span></a></div></section>
+		<section class="vault-band reveal"><div class="vault-orb">✧</div><div><span class="eyebrow eyebrow-light">THE VAULT</span><h2>For the ones<br>you don't see every day.</h2><p>Rare colors, unusual cuts and remarkable natural pieces. Tell us what you collect — we'll help you find it.</p><a class="button button-gold" href="${href('shop.html?collection=vault')}">Ask about rare finds ↗</a></div><div class="vault-side-note">PERSONAL SOURCING<br>BY REQUEST</div></section>
+		<section class="section story-section reveal"><div class="story-visual"><div class="story-image" style="background-image:linear-gradient(145deg,#3b594d40,#553d3350),url('${href('assets/img/cat-pair.jpg')}')"></div><div class="story-quote">“Every gemstone<br>has a <em>world</em><br>within it.”</div></div><div class="story-copy"><span class="eyebrow">A PERSONAL APPROACH</span><h2>More than a beautiful stone.</h2><p>Choosing a gemstone is personal. We make space for the questions that matter — color in daylight, treatment, origin, proportions and the feeling you get when it is yours.</p><p>Our role is to share what we know, show you the details and help you make a confident choice.</p><a class="text-link" href="${href('about.html')}">Get to know AD Gemz ↗</a></div></section>
+		<section class="section testimonials-section reveal">${sectionHead('CLIENT WORDS', 'Trust, earned stone by stone', 'Real reviews from our customers will live here. Bought from us? We would love to feature your words.')}
+			<div class="testimonial-grid">
+				<article class="testimonial-card testimonial-placeholder"><span class="testimonial-mark">“</span><p>Your review could be here — message us after your order and tell us how your stone arrived.</p><b>— AD Gemz customer</b></article>
+				<article class="testimonial-card testimonial-placeholder"><span class="testimonial-mark">“</span><p>Collectors and jewellers around the world buy from Peshawar with confidence. Join them.</p><b>— Worldwide shipping</b></article>
+				<article class="testimonial-card testimonial-placeholder"><span class="testimonial-mark">“</span><p>Every stone is confirmed with photos and video on WhatsApp before payment. No surprises.</p><b>— Our promise</b></article>
+			</div>
+		</section>
+		<section class="birthstone-band reveal"><div><span class="eyebrow">A LITTLE MEANING, A LOT OF COLOR</span><h2>Find your birthstone.</h2><p>Explore a month-by-month guide to the stones and stories traditionally associated with each birthday.</p><a class="button button-dark" href="${href('birthstones.html')}">Explore the guide ↗</a></div><div class="birthstone-orbit"><span>JAN</span><span>APR</span><span>JUL</span><span>OCT</span><b>✧</b></div></section>
+		<section class="section journal-section reveal">${sectionHead('THE GEM JOURNAL', 'A little more to discover', 'Thoughtful notes for curious collectors.', 'blog.html')}<div class="journal-grid"><a href="${href('blog-post.html?article=choosing-a-gemstone')}" class="journal-card journal-photo-one"><span>GUIDE · 5 MIN READ</span><h3>How to choose a gemstone you'll love wearing</h3><b>Read the story ↗</b></a><a href="${href('blog-post.html?article=gemstone-care')}" class="journal-card journal-photo-two"><span>CARE · 4 MIN READ</span><h3>A gentle guide to caring for your gemstones</h3><b>Read the story ↗</b></a><a href="${href('blog-post.html?article=color-and-light')}" class="journal-card journal-photo-three"><span>LEARN · 6 MIN READ</span><h3>Color, light and the beauty of looking closer</h3><b>Read the story ↗</b></a></div></section>
+		<section class="follow-band reveal"><span class="eyebrow eyebrow-light">FOLLOW AD GEMZ</span><h2>New stones, every day.</h2><p>Watch each piece in natural light before it reaches the website.</p><div class="follow-actions"><a class="button button-gold" href="https://www.instagram.com/gemsandmineralsonly/" target="_blank" rel="noopener">Instagram ↗</a><a class="button button-ghost" href="https://www.instagram.com/adgemz/" target="_blank" rel="noopener">@adgemz ↗</a><a class="button button-ghost" href="${wa('Hello AD Gemz, I have a gemstone inquiry.')}" target="_blank" rel="noopener">WhatsApp ↗</a></div></section>
+		<section class="closing-cta"><span class="eyebrow eyebrow-light">LET'S FIND YOUR STONE</span><h2>Have something<br>specific in mind?</h2><p>From one special gem to a custom commission, we're happy to help you explore.</p><a class="button button-gold" href="${href('custom-order.html')}">Start a conversation ↗</a></section>`;
+	}
+
+	let heroTimer = null;
+	function initHome() {
+		const slider = $('[data-hero-slider]');
+		if (slider) {
+			const slides = [...slider.querySelectorAll('[data-slide]')];
+			const dots = [...slider.querySelectorAll('[data-hero-dot]')];
+			const bar = slider.querySelector('[data-hero-progress]');
+			let current = 0;
+			const show = (index) => {
+				current = (index + slides.length) % slides.length;
+				slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+				dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+				if (bar) { bar.classList.remove('is-running'); void bar.offsetWidth; bar.classList.add('is-running'); }
+			};
+			const play = () => { clearInterval(heroTimer); heroTimer = setInterval(() => show(current + 1), 5500); };
+			slider.querySelector('[data-hero-next]')?.addEventListener('click', () => { show(current + 1); play(); });
+			slider.querySelector('[data-hero-prev]')?.addEventListener('click', () => { show(current - 1); play(); });
+			dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.heroDot)); play(); }));
+			slider.addEventListener('mouseenter', () => clearInterval(heroTimer));
+			slider.addEventListener('mouseleave', play);
+			show(0); play();
+		}
+		const revealEls = document.querySelectorAll('.reveal');
+		if ('IntersectionObserver' in window && revealEls.length) {
+			const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
+			revealEls.forEach((el) => io.observe(el));
+		} else revealEls.forEach((el) => el.classList.add('is-visible'));
 	}
 
 	function listing(category = '') {
@@ -282,11 +350,13 @@ ${formField('…or photo URL', 'photoUrl', 'text', false)}
 		const main = $('main');
 		if (main) main.innerHTML = pageContent();
 		updateCounts();
+		initHome();
 	}
 
 	document.body.innerHTML = `${header()}<main id="main-content">${pageContent()}</main>${footer()}`;
 	setTitle();
 	updateCounts();
+	initHome();
 
 	document.addEventListener('click', (event) => {
 		const menu = event.target.closest('.menu-toggle');
