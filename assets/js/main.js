@@ -58,6 +58,9 @@
 	responsiveCss.rel = 'stylesheet';
 	responsiveCss.href = href('assets/css/responsive.css');
 	document.head.appendChild(responsiveCss);
+	const favicon = document.createElement('link');
+	favicon.rel = 'icon'; favicon.type = 'image/png'; favicon.href = href('assets/img/favicon.png');
+	document.head.appendChild(favicon);
 	if (isAdmin) {
 		const adminCss = document.createElement('link');
 		adminCss.rel = 'stylesheet';
@@ -72,14 +75,14 @@
 		return `<div class="announcement">Thoughtfully sourced gemstones · Personal service, worldwide</div>
 			<header class="site-header"><div class="header-inner">
 				<button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-				<a class="brand" href="${href('index.html')}" aria-label="AdGems home"><span class="brand-mark">A</span><span>AD<span class="brand-light">GEMS</span><small>GEMSTONES · OBJECTS · STORIES</small></span></a>
+				<a class="brand" href="${href('index.html')}" aria-label="AdGems home"><img class="brand-logo" src="${href('assets/img/logo.jpg')}" alt="AD Gemz logo" width="48" height="48"><span>AD<span class="brand-light">GEMS</span><small>GEMSTONES · OBJECTS · STORIES</small></span></a>
 				<nav class="main-nav" aria-label="Main navigation">${nav}</nav>
 				<div class="header-actions">${!isAdmin ? `<a class="icon-link" href="${href('wishlist.html')}" aria-label="Wishlist">♡ <span class="count" data-wishlist-count>0</span></a><a class="icon-link bag-link" href="${href('cart.html')}" aria-label="Inquiry bag">Bag <span class="count" data-cart-count>0</span></a>` : `<a class="button button-small" href="${href('index.html')}">View storefront ↗</a>`}</div>
 			</div></header>`;
 	}
 
 	function footer() {
-		return `<footer class="site-footer"><div class="footer-main"><div class="footer-about"><a class="brand brand-footer" href="${href('index.html')}"><span class="brand-mark">A</span><span>AD<span class="brand-light">GEMS</span><small>GEMSTONES · OBJECTS · STORIES</small></span></a><p>Gemstones chosen for their color, character and story. Speak with us to find the right stone for your collection or commission.</p><a class="footer-contact" href="${wa('Hello AdGems, I would like to know more about your gemstones.')}">Chat with our team on WhatsApp ↗</a></div>
+		return `<footer class="site-footer"><div class="footer-main"><div class="footer-about"><a class="brand brand-footer" href="${href('index.html')}"><img class="brand-logo" src="${href('assets/img/logo.jpg')}" alt="AD Gemz logo" width="48" height="48"><span>AD<span class="brand-light">GEMS</span><small>GEMSTONES · OBJECTS · STORIES</small></span></a><p>Gemstones chosen for their color, character and story. Speak with us to find the right stone for your collection or commission.</p><a class="footer-contact" href="${wa('Hello AdGems, I would like to know more about your gemstones.')}">Chat with our team on WhatsApp ↗</a></div>
 			<div><h3>Explore</h3><a href="${href('shop.html')}">Shop gemstones</a><a href="${href('custom-order.html')}">Custom orders</a><a href="${href('birthstones.html')}">Birthstone guide</a><a href="${href('exhibitions.html')}">Shows & exhibitions</a></div>
 			<div><h3>Client care</h3><a href="${href('pages/how-to-order.html')}">How to order</a><a href="${href('pages/shipping-policy.html')}">Shipping</a><a href="${href('pages/refund-returns.html')}">Returns</a><a href="${href('pages/faq.html')}">FAQs</a></div>
 			<div><h3>Stay in touch</h3><p class="footer-note">For new finds and personal requests, message us directly. Newsletter signup can be connected when your mailing service is ready.</p><a class="text-link" href="${href('contact.html')}">Get in touch ↗</a></div></div>
@@ -118,11 +121,14 @@
 			${slides.map((s, i) => `<article class="hero-slide${i === 0 ? ' is-active' : ''}" data-slide>
 				<div class="hero-slide-bg" style="background-image:url('${href(s.img)}')"></div>
 				<div class="hero-slide-shade"></div>
+				<div class="hero-slide-inner">
 				<div class="hero-slide-copy">
 					<span class="eyebrow eyebrow-light reveal-item">${s.kicker}</span>
 					<h1 class="reveal-item">${s.title}</h1>
 					<p class="reveal-item">${s.copy}</p>
 					<div class="hero-actions reveal-item"><a class="button button-gold" href="${s.wa ? wa(s.wa) : href(s.link)}">${s.cta} <span>↗</span></a><a class="hero-link" href="${href('about.html')}">The AD Gemz story</a></div>
+				</div>
+				<figure class="hero-stone"><img src="${href(s.img)}" alt="${s.kicker} gemstone" ${i===0?'':'loading="lazy"'}></figure>
 				</div>
 			</article>`).join('')}
 			<button class="hero-arrow hero-prev" data-hero-prev aria-label="Previous slide">‹</button>
@@ -169,8 +175,7 @@
 			slider.querySelector('[data-hero-next]')?.addEventListener('click', () => { show(current + 1); play(); });
 			slider.querySelector('[data-hero-prev]')?.addEventListener('click', () => { show(current - 1); play(); });
 			dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.heroDot)); play(); }));
-			slider.addEventListener('mouseenter', () => clearInterval(heroTimer));
-			slider.addEventListener('mouseleave', play);
+			document.addEventListener('visibilitychange', () => { document.hidden ? clearInterval(heroTimer) : play(); });
 			show(0); play();
 		}
 		const revealEls = document.querySelectorAll('.reveal');
