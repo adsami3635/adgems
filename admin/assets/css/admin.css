@@ -1,2 +1,10 @@
 /* Admin preview-specific polish; shared tokens are defined in assets/css/main.css. */
 .admin-shell .notice-box{margin-bottom:20px}.admin-side>a span{color:#ab8958}.admin-side>a.active span{color:#d8c398}.admin-card .button{margin-top:8px}.admin-stats article{background:#f8f7f1}.admin-card strong{color:var(--forest)}
+.delete-modal-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(16,45,38,.62);backdrop-filter:blur(3px)}
+.delete-modal{width:min(100%,440px);padding:34px;background:var(--paper,#fffefa);border:1px solid var(--gold,#c89e59);box-shadow:0 24px 70px rgba(16,45,38,.35);text-align:left}
+.delete-modal h2{margin:8px 0 10px;color:var(--forest-deep,#102d26);font:500 32px/1.1 var(--serif,Georgia,serif)}
+.delete-modal p{margin:0 0 26px;font-size:13px}
+.delete-modal p strong{color:var(--forest,#183b32)}
+.delete-modal-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.delete-modal .delete-modal-confirm{background:#8c3b2e;border-color:#8c3b2e;color:#fff}
+.delete-modal .delete-modal-confirm:hover{background:#743023}

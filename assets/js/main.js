@@ -432,11 +432,30 @@ ${formField('…or photo URL', 'photoUrl', 'text', false)}
 		}).catch(() => { feedback.textContent = 'Save failed. Make sure you are signed in as the admin.'; });
 	});
 
-	document.addEventListener('click', (event) => {
+	function confirmDeleteProduct(sku) {
+		return new Promise((resolve) => {
+			const product = products.find((p) => p.sku === sku);
+			const label = product ? `${product.name} (${sku})` : sku;
+			const overlay = document.createElement('div');
+			overlay.className = 'delete-modal-overlay';
+			overlay.innerHTML = `<div class="delete-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-modal-title"><span class="eyebrow">AD GEMZ ADMIN</span><h2 id="delete-modal-title">Delete this product?</h2><p>Delete <strong>${esc(label)}</strong> from the database? This cannot be undone.</p><div class="delete-modal-actions"><button type="button" class="button button-outline" data-delete-cancel>Cancel</button><button type="button" class="button delete-modal-confirm" data-delete-confirm>Delete</button></div></div>`;
+			const close = (result) => { overlay.remove(); document.removeEventListener('keydown', onKey); resolve(result); };
+			const onKey = (e) => { if (e.key === 'Escape') close(false); };
+			overlay.addEventListener('click', (e) => {
+				if (e.target === overlay || e.target.closest('[data-delete-cancel]')) close(false);
+				else if (e.target.closest('[data-delete-confirm]')) close(true);
+			});
+			document.addEventListener('keydown', onKey);
+			document.body.appendChild(overlay);
+			overlay.querySelector('[data-delete-cancel]').focus();
+		});
+	}
+
+	document.addEventListener('click', async (event) => {
 		const del = event.target.closest('[data-delete-sku]');
 		if (!del) return;
 		if (!window.AdGemsDB?.configured) { toast('Database is not connected yet.'); return; }
-		if (!confirm(`Delete ${del.dataset.deleteSku} from the database?`)) return;
+		if (!await confirmDeleteProduct(del.dataset.deleteSku)) return;
 		window.AdGemsDB.deleteProduct(del.dataset.deleteSku).then(() => {
 			products = products.filter((p) => p.sku !== del.dataset.deleteSku);
 			rerender();
