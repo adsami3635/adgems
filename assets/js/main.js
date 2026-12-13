@@ -104,12 +104,6 @@
 	}
 
 	function home() {
-		const slides = [
-			{ img: 'assets/img/hero-tourmaline.jpg', kicker: 'AD GEMZ · PESHAWAR, PAKISTAN', title: 'Natural gemstones,<br><em>chosen by hand.</em>', copy: 'Precious and semi-precious stones from Pakistan and Afghanistan — every piece photographed, weighed and shared honestly.', cta: 'Explore the collection', link: 'shop.html' },
-			{ img: 'assets/img/hero-champagne.jpg', kicker: 'NEW ARRIVALS', title: 'Fresh color,<br><em>just arrived.</em>', copy: 'Tourmaline, peridot, topaz and more — see the newest stones before they find a home.', cta: 'See new arrivals', link: 'shop.html' },
-			{ img: 'assets/img/hero-topaz.jpg', kicker: 'WORLDWIDE SHIPPING', title: 'From Peshawar<br><em>to your door.</em>', copy: 'We ship worldwide and confirm every detail personally on WhatsApp before you decide.', cta: 'Chat on WhatsApp', link: '', wa: 'Hello AD Gemz, I would like to know more about your gemstones.' },
-			{ img: 'assets/img/hero-afghan.jpg', kicker: 'THE VAULT', title: 'Rare pieces,<br><em>quietly kept.</em>', copy: 'Unusual colors and collector pieces. Tell us what you are looking for — we will help you find it.', cta: 'Ask about rare finds', link: 'shop.html?collection=vault' }
-		];
 		const cats = [
 			['tourmaline', 'Tourmaline', 'Vivid color, remarkable variety', 'assets/img/hero-tourmaline.jpg'],
 			['peridot', 'Peridot', 'Fresh, lively green', 'assets/img/cat-peridot.jpg'],
@@ -117,24 +111,9 @@
 			['minerals', 'Minerals', 'Natural treasures to explore', 'assets/img/cat-bluish.jpg']
 		];
 		const arrivals = products.slice(-8).reverse();
-		return `<section class="hero-slider" data-hero-slider aria-label="Featured gemstones">
-			${slides.map((s, i) => `<article class="hero-slide${i === 0 ? ' is-active' : ''}" data-slide>
-				<div class="hero-slide-bg" style="background-image:url('${href(s.img)}')"></div>
-				<div class="hero-slide-shade"></div>
-				<div class="hero-slide-inner">
-				<div class="hero-slide-copy">
-					<span class="eyebrow eyebrow-light reveal-item">${s.kicker}</span>
-					<h1 class="reveal-item">${s.title}</h1>
-					<p class="reveal-item">${s.copy}</p>
-					<div class="hero-actions reveal-item"><a class="button button-gold" href="${s.wa ? wa(s.wa) : href(s.link)}">${s.cta} <span>↗</span></a><a class="hero-link" href="${href('about.html')}">The AD Gemz story</a></div>
-				</div>
-				<figure class="hero-stone"><img src="${href(s.img)}" alt="${s.kicker} gemstone" ${i===0?'':'loading="lazy"'}></figure>
-				</div>
-			</article>`).join('')}
-			<button class="hero-arrow hero-prev" data-hero-prev aria-label="Previous slide">‹</button>
-			<button class="hero-arrow hero-next" data-hero-next aria-label="Next slide">›</button>
-			<div class="hero-dots">${slides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-active' : ''}" data-hero-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('')}</div>
-			<div class="hero-progress"><span data-hero-progress></span></div>
+		return `<section class="chero" data-claude-hero aria-roledescription="carousel" aria-label="Featured stones" tabindex="0">
+			<div class="chero-slides"></div>
+			<nav class="chero-ctrl"><button class="chero-prev" aria-label="Previous slide">‹</button><div class="chero-dots"></div><button class="chero-next" aria-label="Next slide">›</button></nav>
 		</section>
 		<section class="trust-strip"><span>✦ 100% natural stones</span><span>✦ Worldwide shipping</span><span>✦ Personal guidance on WhatsApp</span><span>✦ Peshawar, Pakistan</span></section>
 		<section class="section category-section reveal">${sectionHead('FEATURED CATEGORIES', 'A world of color', 'From familiar favorites to intriguing finds, explore by stone type.', 'shop.html')}
@@ -157,27 +136,9 @@
 		<section class="closing-cta"><span class="eyebrow eyebrow-light">LET'S FIND YOUR STONE</span><h2>Have something<br>specific in mind?</h2><p>From one special gem to a custom commission, we're happy to help you explore.</p><a class="button button-gold" href="${href('custom-order.html')}">Start a conversation ↗</a></section>`;
 	}
 
-	let heroTimer = null;
 	function initHome() {
-		const slider = $('[data-hero-slider]');
-		if (slider) {
-			const slides = [...slider.querySelectorAll('[data-slide]')];
-			const dots = [...slider.querySelectorAll('[data-hero-dot]')];
-			const bar = slider.querySelector('[data-hero-progress]');
-			let current = 0;
-			const show = (index) => {
-				current = (index + slides.length) % slides.length;
-				slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
-				dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
-				if (bar) { bar.classList.remove('is-running'); void bar.offsetWidth; bar.classList.add('is-running'); }
-			};
-			const play = () => { clearInterval(heroTimer); heroTimer = setInterval(() => show(current + 1), 5500); };
-			slider.querySelector('[data-hero-next]')?.addEventListener('click', () => { show(current + 1); play(); });
-			slider.querySelector('[data-hero-prev]')?.addEventListener('click', () => { show(current - 1); play(); });
-			dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.heroDot)); play(); }));
-			document.addEventListener('visibilitychange', () => { document.hidden ? clearInterval(heroTimer) : play(); });
-			show(0); play();
-		}
+		const hero = $('[data-claude-hero]');
+		if (hero && window.AdGemsHero) window.AdGemsHero.init(hero);
 		const revealEls = document.querySelectorAll('.reveal');
 		if ('IntersectionObserver' in window && revealEls.length) {
 			const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
