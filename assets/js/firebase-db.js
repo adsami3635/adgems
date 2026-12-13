@@ -74,6 +74,23 @@ if (!configured) {
 					});
 				} catch (err) { console.warn("Inquiry save failed", err); }
 			},
+			async saveSubscriber(email) {
+				try {
+					await fs.addDoc(fs.collection(db, "subscribers"), {
+						email, createdAt: new Date().toISOString(), page: window.location.pathname
+					});
+					return true;
+				} catch (err) {
+					/* subscribers rules may not allow public writes yet — fall back to inquiries */
+					try {
+						await fs.addDoc(fs.collection(db, "inquiries"), {
+							email, kind: "Newsletter subscription",
+							createdAt: new Date().toISOString(), page: window.location.pathname
+						});
+						return true;
+					} catch (_) { console.warn("Subscriber save failed", err); return false; }
+				}
+			},
 			async addProduct(product, imageFile) {
 				if (imageFile) {
 					try { product.images = [await fileToDataUrl(imageFile)]; }

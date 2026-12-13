@@ -83,12 +83,33 @@
 	}
 
 	function footer() {
-		return `<footer class="site-footer"><div class="footer-main"><div class="footer-about"><a class="brand brand-footer" href="${href('index.html')}"><img class="brand-logo" src="${href('assets/img/logo.jpg')}" alt="AD Gemz logo" width="48" height="48"><span>AD<span class="brand-light">GEMS</span><small>GEMSTONES · OBJECTS · STORIES</small></span></a><p>Gemstones chosen for their color, character and story. Speak with us to find the right stone for your collection or commission.</p><a class="footer-contact" href="${wa('Hello AdGems, I would like to know more about your gemstones.')}">Chat with our team on WhatsApp ↗</a></div>
-			<div><h3>Explore</h3><a href="${href('shop.html')}">Shop gemstones</a><a href="${href('custom-order.html')}">Custom orders</a><a href="${href('birthstones.html')}">Birthstone guide</a><a href="${href('exhibitions.html')}">Shows & exhibitions</a></div>
-			<div><h3>Client care</h3><a href="${href('pages/how-to-order.html')}">How to order</a><a href="${href('pages/shipping-policy.html')}">Shipping</a><a href="${href('pages/refund-returns.html')}">Returns</a><a href="${href('pages/faq.html')}">FAQs</a></div>
-			<div><h3>Stay in touch</h3><p class="footer-note">For new finds and personal requests, message us directly. Newsletter signup can be connected when your mailing service is ready.</p><a class="text-link" href="${href('contact.html')}">Get in touch ↗</a></div></div>
-			<div class="footer-bottom"><span>© ${new Date().getFullYear()} AdGems. All rights reserved.</span><span><a href="${href('pages/privacy-policy.html')}">Privacy</a><a href="${href('pages/terms.html')}">Terms</a><a href="${href('admin/index.html')}">Studio</a></span><span>Prices and availability confirmed by inquiry · USD</span></div></footer>
-			<a class="whatsapp-float" href="${wa('Hello AdGems, I have a gemstone inquiry.') }" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="27" height="27" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5.1 2.4 7.2L4.9 28l6-1.5c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.3c-1-1.5-1.5-3.2-1.5-5C6.7 10.6 10.9 6.5 16 6.5s9.3 4.1 9.3 9.2-4.2 9.1-9.3 9.1zm5.1-6.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg></a><div class="toast" role="status" aria-live="polite"></div>`;
+		const col = (title, links) => `<div class="footer-col"><h3>${title}</h3>${links.map(([label, path]) => `<a href="${href(path)}">${label}</a>`).join('')}</div>`;
+		const social = (label, url, svg) => `<a class="footer-social" href="${url}" target="_blank" rel="noopener" aria-label="${label}" title="${label}">${svg}</a>`;
+		return `<footer class="site-footer"><div class="footer-main">
+			${col('Information', [['About Us', 'about.html'], ['FAQs', 'pages/faq.html'], ['Reviews', 'index.html#reviews'], ['Blog', 'blog.html'], ['Birthstone Guide', 'birthstones.html'], ['Custom Orders', 'custom-order.html']])}
+			${col('Support', [['How to Order', 'pages/how-to-order.html'], ['Payment Information', 'pages/payment-information.html'], ['Returns & Refund', 'pages/refund-returns.html'], ['Shipping Policy', 'pages/shipping-policy.html'], ['Terms of Service', 'pages/terms.html'], ['Privacy Policy', 'pages/privacy-policy.html']])}
+			${col('Shopping', [['My Account', 'order-status.html'], ['Order Status', 'order-status.html'], ['Wishlist', 'wishlist.html'], ['Shopping Cart', 'cart.html'], ['Checkout', 'checkout.html'], ['Contact Us', 'contact.html']])}
+			<div class="footer-col footer-subscribe"><h3>Subscribe</h3><p class="footer-note">Subscribe to our newsletter and get new stones, exclusive offers & updates.</p>
+				<form class="subscribe-form" data-subscribe-form><label class="sr-only" for="subscribe-email">Email address</label><input id="subscribe-email" name="email" type="email" required placeholder="Enter Your Email Address" autocomplete="email"><button type="submit">Join</button></form>
+				<div class="subscribe-feedback" aria-live="polite"></div>
+				<p class="footer-stay">Stay Connected With Us</p>
+				<div class="footer-socials">
+					${social('Facebook — AdGems.pk', 'https://www.facebook.com/AdGems.pk', '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>')}
+					${social('Instagram — @gemsandmineralsonly', 'https://www.instagram.com/gemsandmineralsonly/', '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2zm0 6.2a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8zM17.4 4H6.6A2.6 2.6 0 0 0 4 6.6v10.8A2.6 2.6 0 0 0 6.6 20h10.8a2.6 2.6 0 0 0 2.6-2.6V6.6A2.6 2.6 0 0 0 17.4 4zm1.2 13.4a1.2 1.2 0 0 1-1.2 1.2H6.6a1.2 1.2 0 0 1-1.2-1.2V6.6a1.2 1.2 0 0 1 1.2-1.2h10.8a1.2 1.2 0 0 1 1.2 1.2v10.8zM17.2 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>')}
+					${social('Instagram — @adgemz', 'https://www.instagram.com/adgemz/', '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 8.2A3.8 3.8 0 1 0 12 15.8 3.8 3.8 0 0 0 12 8.2zm0 6.2a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8zM17.4 4H6.6A2.6 2.6 0 0 0 4 6.6v10.8A2.6 2.6 0 0 0 6.6 20h10.8a2.6 2.6 0 0 0 2.6-2.6V6.6A2.6 2.6 0 0 0 17.4 4zm1.2 13.4a1.2 1.2 0 0 1-1.2 1.2H6.6a1.2 1.2 0 0 1-1.2-1.2V6.6a1.2 1.2 0 0 1 1.2-1.2h10.8a1.2 1.2 0 0 1 1.2 1.2v10.8zM17.2 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>')}
+					${social('YouTube — @AdSamiGems', 'https://www.youtube.com/@AdSamiGems', '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg>')}
+					${social('TikTok — @samgemspk', 'https://www.tiktok.com/@samgemspk', '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.4 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .9-3 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1.1 2.6-2.9V3h3.1z"/></svg>')}
+					<a class="footer-social footer-social-etsy" href="https://www.etsy.com/shop/AbgemspkShop" target="_blank" rel="noopener" aria-label="Etsy — AbgemspkShop" title="Etsy — AbgemspkShop">Etsy</a>
+					${social('WhatsApp — AD Gemz', wa('Hello AD Gemz, I have a gemstone inquiry.'), '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>')}
+				</div></div>
+			<div class="footer-col footer-address"><h3>Address</h3>
+				<a class="brand brand-footer" href="${href('index.html')}"><img class="brand-logo" src="${href('assets/img/logo.jpg')}" alt="AD Gemz logo" width="44" height="44"><span>AD GEMZ<small>NATURAL GEMSTONES</small></span></a>
+				<address>Namak Mandi, Peshawar,<br>Khyber Pakhtunkhwa, Pakistan</address>
+				<a class="footer-wa" href="${wa('Hello AD Gemz, I have a gemstone inquiry.')}" target="_blank" rel="noopener">WhatsApp: +92 340 1073635</a>
+				<a href="${href('contact.html')}">Contact Us</a></div>
+			</div>
+			<div class="footer-bottom"><span>© ${new Date().getFullYear()} AD Gemz. All rights reserved.</span><span><a href="${href('pages/privacy-policy.html')}">Privacy</a><a href="${href('pages/terms.html')}">Terms</a><a href="${href('admin/index.html')}">Studio</a></span><span>Prices and availability confirmed by inquiry · USD</span></div></footer>
+			<a class="whatsapp-float" href="${wa('Hello AD Gemz, I have a gemstone inquiry.')}" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="27" height="27" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5.1 2.4 7.2L4.9 28l6-1.5c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.3c-1-1.5-1.5-3.2-1.5-5C6.7 10.6 10.9 6.5 16 6.5s9.3 4.1 9.3 9.2-4.2 9.1-9.3 9.1zm5.1-6.9c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></svg></a><div class="toast" role="status" aria-live="polite"></div>`;
 	}
 
 	function card(product, index = 0) {
@@ -124,7 +145,7 @@
 		<section class="section collection-section reveal"><div class="section-topline"><span class="eyebrow">NEW ARRIVALS</span><span class="fine-print">Latest stones added to the catalogue</span></div>${sectionHead('', 'Considered, never ordinary', 'The newest pieces in the collection — price confirmed personally for each stone.')} ${grid(arrivals)}<div class="center-action"><a class="button button-outline" href="${href('shop.html')}">Discover all gemstones <span>↗</span></a></div></section>
 		<section class="vault-band reveal"><div class="vault-orb">✧</div><div><span class="eyebrow eyebrow-light">THE VAULT</span><h2>For the ones<br>you don't see every day.</h2><p>Rare colors, unusual cuts and remarkable natural pieces. Tell us what you collect — we'll help you find it.</p><a class="button button-gold" href="${href('shop.html?collection=vault')}">Ask about rare finds ↗</a></div><div class="vault-side-note">PERSONAL SOURCING<br>BY REQUEST</div></section>
 		<section class="section story-section reveal"><div class="story-visual"><div class="story-image" style="background-image:linear-gradient(145deg,#3b594d40,#553d3350),url('${href('assets/img/cat-pair.jpg')}')"></div><div class="story-quote">“Every gemstone<br>has a <em>world</em><br>within it.”</div></div><div class="story-copy"><span class="eyebrow">A PERSONAL APPROACH</span><h2>More than a beautiful stone.</h2><p>Choosing a gemstone is personal. We make space for the questions that matter — color in daylight, treatment, origin, proportions and the feeling you get when it is yours.</p><p>Our role is to share what we know, show you the details and help you make a confident choice.</p><a class="text-link" href="${href('about.html')}">Get to know AD Gemz ↗</a></div></section>
-		<section class="section testimonials-section reveal">${sectionHead('CLIENT WORDS', 'Trust, earned stone by stone', 'Real reviews from our customers will live here. Bought from us? We would love to feature your words.')}
+		<section class="section testimonials-section reveal" id="reviews">${sectionHead('CLIENT WORDS', 'Trust, earned stone by stone', 'Real reviews from our customers will live here. Bought from us? We would love to feature your words.')}
 			<div class="testimonial-grid">
 				<article class="testimonial-card testimonial-placeholder"><span class="testimonial-mark">“</span><p>Your review could be here — message us after your order and tell us how your stone arrived.</p><b>— AD Gemz customer</b></article>
 				<article class="testimonial-card testimonial-placeholder"><span class="testimonial-mark">“</span><p>Collectors and jewellers around the world buy from Peshawar with confidence. Join them.</p><b>— Worldwide shipping</b></article>
@@ -341,6 +362,20 @@ ${formField('…or photo URL', 'photoUrl', 'text', false)}
 	document.addEventListener('submit', (event) => {
 		const searchForm = event.target.closest('[data-list-search]');
 		if (searchForm) { event.preventDefault(); const query = new FormData(searchForm).get('q') || ''; window.location.href = `${href('shop.html')}?q=${encodeURIComponent(query)}`; return; }
+		const subscribe = event.target.closest('[data-subscribe-form]');
+		if (subscribe) {
+			event.preventDefault();
+			const email = String(new FormData(subscribe).get('email') || '').trim();
+			const feedback = $('.subscribe-feedback', subscribe.parentElement);
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { feedback.textContent = 'Please enter a valid email address.'; return; }
+			feedback.textContent = 'Joining…';
+			const save = window.AdGemsDB?.saveSubscriber ? window.AdGemsDB.saveSubscriber(email) : Promise.resolve(false);
+			save.then((ok) => {
+				if (ok) { feedback.textContent = 'Thank you — you are subscribed. New stones will reach your inbox first.'; subscribe.reset(); }
+				else { feedback.innerHTML = `Almost there — <a href="${wa(`Hello AD Gemz, please subscribe ${email} to your newsletter.`)}" target="_blank" rel="noopener">confirm on WhatsApp ↗</a> and we will add you.`; }
+			}).catch(() => { feedback.innerHTML = `Almost there — <a href="${wa(`Hello AD Gemz, please subscribe ${email} to your newsletter.`)}" target="_blank" rel="noopener">confirm on WhatsApp ↗</a> and we will add you.`; });
+			return;
+		}
 		const inquiry = event.target.closest('[data-inquiry-form]');
 		if (inquiry) {
 			event.preventDefault();
