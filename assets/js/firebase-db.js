@@ -25,8 +25,9 @@ if (!configured) {
 		const toProduct = (docSnap) => {
 			const p = { ...docSnap.data() };
 			/* Normalize values the admin form can leave blank or non-numeric. */
-			if (!Number.isFinite(p.weightCt)) p.weightCt = null;
-			if (!Number.isFinite(p.priceUSD)) p.priceUSD = null;
+			const num = (v) => { const n = typeof v === 'number' ? v : Number(String(v ?? '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
+			p.weightCt = num(p.weightCt);
+			p.priceUSD = num(p.priceUSD ?? p.price);
 			if (!p.status) p.status = p.priceUSD ? "available" : "por";
 			if (!Array.isArray(p.images) || !p.images.length) {
 				const sample = samplesByCategory[p.category] || (window.AdGemsProducts || [])[0];

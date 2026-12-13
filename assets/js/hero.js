@@ -56,7 +56,7 @@ function pickSlides(products) {
     const items = byCategory.get(cat);
     const p = items[Math.floor(Math.random() * items.length)]; /* random own stone per category, each load */
     const weight = Number.isFinite(p.weightCt) && p.weightCt ? `${p.weightCt} ct` : '';
-    const price = Number.isFinite(p.priceUSD) && p.priceUSD ? `$${Number(p.priceUSD).toLocaleString('en-US')}` : 'DM for Price';
+    const rawPrice = p.priceUSD ?? p.price; const priceNum = typeof rawPrice === 'number' ? rawPrice : Number(String(rawPrice ?? '').replace(/[^0-9.]/g,'')); const price = Number.isFinite(priceNum) && priceNum > 0 ? `$${priceNum.toLocaleString('en-US',{maximumFractionDigits:Number.isInteger(priceNum)?0:2})}` : 'DM for Price';
     const facts = [p.color, p.shape, p.locality].filter((x) => x && !/request|confirm/i.test(x)).join(' · ');
     return {
       category: cat,
