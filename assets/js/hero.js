@@ -6,7 +6,7 @@
 (function () {
 'use strict';
 const WHATSAPP = '923401073635';
-const DUR = 5;
+const DUR = 4; /* autoplay 4s/slide, Sami's popmix reference */
 const MAX_SLIDES = 6;
 /* Sami's category order: Emerald first, then Tourmaline, Ruby, Sapphire,
    Aquamarine, Topaz, Peridot, then any other category that has products. */
@@ -14,7 +14,7 @@ const CATEGORY_ORDER = ['emerald', 'tourmaline', 'ruby', 'sapphire', 'aquamarine
   'garnet', 'spinel', 'kunzite', 'morganite', 'zircon', 'quartz', 'minerals', 'rough-stones', 'jewelry'];
 const THEMES = {
   emerald:    { deep: '#032a22', glow: '#0f6b52', tint: '#8ff0c8' },
-  tourmaline: { deep: '#26082b', glow: '#7a1f6b', tint: '#f0b8e8' },
+  tourmaline: { deep: '#03251f', glow: '#0e6b5c', tint: '#8ff0d8' },
   ruby:       { deep: '#350512', glow: '#97102f', tint: '#ffb0c0' },
   sapphire:   { deep: '#081440', glow: '#1f3fa6', tint: '#a9c1ff' },
   aquamarine: { deep: '#04222e', glow: '#14708c', tint: '#a8e6f5' },
@@ -77,50 +77,53 @@ const BRAND_SLIDE = {
   price: 'Worldwide shipping', image: 'assets/img/hero-tourmaline.jpg', sku: '', theme: DEFAULT_THEME
 };
 
-let raf = null;
+let timer = null, hideTimer = null;
+const WIPES = ['left', 'top', 'right', 'bottom']; /* wipe side cycles per slide */
 function init(hero, products) {
   if (!hero) return;
-  if (raf) cancelAnimationFrame(raf);
+  if (timer) clearTimeout(timer);
+  if (hideTimer) clearTimeout(hideTimer);
   const slides = pickSlides(products);
   const SLIDES = slides.length ? slides : [BRAND_SLIDE];
   const dots = hero.querySelector('.chero-dots');
   const wrap = hero.querySelector('.chero-slides');
   wrap.innerHTML = ''; dots.innerHTML = '';
-  let cur = 0, prev = -1, el = 0;
-  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
-  function go(i) { prev = cur; cur = (i + els.length) % els.length; el = 0; }
+  let cur = -1;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const els = SLIDES.map((s, i) => {
     const e = document.createElement('article'); e.className = 'chero-slide';
+    e.dataset.wipe = WIPES[i % WIPES.length];
     for (const k of ['deep', 'glow', 'tint']) e.style.setProperty('--' + k, s.theme[k]);
     const msg = encodeURIComponent(s.sku
       ? `Hello AD Gemz, I want to order: ${s.name} (${s.sku}). Please share details.`
       : 'Hello AD Gemz, I have a gemstone inquiry.');
     const viewBtn = s.sku ? `<a class="chero-btn chero-btn-ghost" href="product.html?sku=${encodeURIComponent(s.sku)}">View stone</a>` : '';
-    e.innerHTML = `<img class="chero-bg" src="${esc(s.image)}" alt="" aria-hidden="true">
-      <div class="chero-copy"><span class="chero-eyebrow">${esc(s.eyebrow)}</span><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p><strong>${esc(s.price)}</strong><div class="chero-actions"><a class="chero-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">Order on WhatsApp</a>${viewBtn}</div></div>
-      <div class="chero-art"><img src="${esc(s.image)}" alt="${esc(s.name)}"></div>`;
+    e.innerHTML = `<div class="chero-copy"><span class="chero-eyebrow">${esc(s.eyebrow)}</span><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p><strong>${esc(s.price)}</strong><div class="chero-actions"><a class="chero-btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">Order on WhatsApp</a>${viewBtn}</div></div>
+      <div class="chero-artwrap"><div class="chero-art" style="--img:url('${esc(s.image)}')"><img src="${esc(s.image)}" alt="${esc(s.name)}"></div><span class="chero-spark s1" aria-hidden="true"></span><span class="chero-spark s2" aria-hidden="true"></span></div>`;
+    e.inert = true;
     wrap.append(e);
     const d = document.createElement('button'); d.setAttribute('aria-label', s.name); d.innerHTML = '<i></i>';
     d.onclick = () => go(i); dots.append(d);
     return e;
   });
-  function draw() {
-    els.forEach((e, i) => {
-      const on = i === cur, under = i === prev && el < 1;
-      e.style.visibility = on || under ? 'visible' : 'hidden';
-      e.style.zIndex = on ? 2 : 1;
-      e.inert = !on;
-      if (!on && !under) return;
-      const R = ease(el / 1) * 170;
-      e.style.clipPath = on && prev >= 0 && el < 1 ? `polygon(72% ${45 - R}%, ${72 + R}% 45%, 72% ${45 + R}%, ${72 - R}% 45%)` : 'none';
-      [...e.querySelector('.chero-copy').children].forEach((n, k) => {
-        const p = on ? ease((el - .35 - k * .14) / .8) : 1;
-        n.style.opacity = p; n.style.translate = `0 ${(1 - p) * 34}px`;
-      });
-      const art = e.querySelector('.chero-art'), p = on ? ease(el / 1.3) : 1;
-      art.style.scale = .92 + .08 * p;
+  function schedule() {
+    if (timer) clearTimeout(timer);
+    if (still || els.length < 2) return;
+    timer = setTimeout(() => { if (document.body.contains(hero)) go(cur + 1); }, DUR * 1000);
+  }
+  function go(i) {
+    const next = (i + els.length) % els.length;
+    if (next === cur) { schedule(); return; }
+    const prev = cur; cur = next;
+    els.forEach((e, k) => {
+      e.classList.toggle('is-active', k === cur);
+      e.classList.toggle('is-under', k === prev);
+      e.inert = k !== cur;
     });
-    [...dots.children].forEach((d, i) => d.firstChild.style.width = i === cur ? `${Math.min(100, el / DUR * 100)}%` : '0');
+    [...dots.children].forEach((d, k) => d.classList.toggle('is-active', k === cur));
+    if (hideTimer) clearTimeout(hideTimer);
+    if (prev >= 0) hideTimer = setTimeout(() => els[prev].classList.remove('is-under'), 650);
+    schedule();
   }
   hero.querySelector('.chero-prev').onclick = () => go(cur - 1);
   hero.querySelector('.chero-next').onclick = () => go(cur + 1);
@@ -129,19 +132,7 @@ function init(hero, products) {
   hero.onpointerdown = e => x0 = e.clientX;
   hero.onpointerup = e => { const d = e.clientX - x0; if (x0 !== null && Math.abs(d) > 50) go(cur + (d < 0 ? 1 : -1)); x0 = null; };
   /* No hover-pause: Sami wants it to keep auto-advancing. */
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let last;
-  function loop(now) {
-    if (!document.body.contains(hero)) return; /* homepage re-rendered; stop old loop */
-    const dt = Math.min(.05, (now - (last ?? now)) / 1000); last = now;
-    if (still) { el = 2; } else {
-      el += dt;
-      if (el >= DUR && els.length > 1) go(cur + 1);
-    }
-    draw(); raf = requestAnimationFrame(loop);
-  }
-  draw();
-  raf = requestAnimationFrame(loop);
+  go(0);
 }
 window.AdGemsHero = { init, pickSlides };
 })();
