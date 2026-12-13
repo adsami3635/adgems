@@ -3,6 +3,7 @@
 	'use strict';
 
 	let products = window.AdGemsProducts || [];
+	let productsLive = false; /* true once real Firestore catalogue arrives; hero never shows sample stones */
 	const phone = '923401073635';
 	const url = new URL(window.location.href);
 	const pathname = decodeURIComponent(url.pathname);
@@ -138,7 +139,7 @@
 
 	function initHome() {
 		const hero = $('[data-claude-hero]');
-		if (hero && window.AdGemsHero) window.AdGemsHero.init(hero);
+		if (hero && window.AdGemsHero) window.AdGemsHero.init(hero, productsLive ? products : []);
 		const revealEls = document.querySelectorAll('.reveal');
 		if ('IntersectionObserver' in window && revealEls.length) {
 			const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
@@ -434,7 +435,7 @@ ${formField('…or photo URL', 'photoUrl', 'text', false)}
 	});
 
 	window.addEventListener('adgems:products-ready', (event) => {
-		if (Array.isArray(event.detail) && event.detail.length) { products = event.detail; rerender(); }
+		if (Array.isArray(event.detail) && event.detail.length) { products = event.detail; productsLive = true; rerender(); }
 	});
 
 	window.addEventListener('adgems:cart', updateCounts);
